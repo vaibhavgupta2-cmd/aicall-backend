@@ -1,0 +1,38 @@
+name: Deploy Node.js app to DigitalOcean
+
+on:
+  push:
+    branches:
+      - master # Or your default branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Setup SSH
+        uses: appleboy/ssh-action@master
+        with:
+          username: root
+          host: ${{ secrets.DROPLET_IP }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            source $HOME/.bashrc
+            cd seeds-ai-call
+            git pull
+
+            cd telephony_app
+            pkill uvicorn
+            nohup poetry run uvicorn main:app --port 8000 > out.log 2> err.log < /dev/null &
+
+            cd ../backend-fastapi
+            pkill python
+            nohup poetry run python main.py > out.log 2> err.log < /dev/null &
+
+            cd ../frontend
+            pnpm install
+            pnpm build
+            pm2 restart all
+

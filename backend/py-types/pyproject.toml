@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "py-types"
+version = "0.1.0"
+description = ""
+authors = ["Dhruman Gupta <dhrumangupta06@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pydantic = "^2.8.2"
+firebase-admin = "^6.5.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Stream bidirectional="true">wss://{{ base_url }}/connect_call/{{ id }}</Stream>
+  <MultiPartyCall  role="customer">{{id}}</MultiPartyCall>
+</Response>

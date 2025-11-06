@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "backend-fastapi"
+version = "0.1.0"
+description = ""
+authors = ["Dhruman Gupta <31363068+DhrumanGupta@users.noreply.github.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.111.0"
+botcall = {path = "../botcall-core", develop = true}
+firebase-admin = "^6.5.0"
+python-dotenv = "^1.0.1"
+py-types = {path = "../py-types", develop = true}
+loguru = "^0.7.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
